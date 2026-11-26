@@ -52,6 +52,35 @@ class ClienteDAO{
         return $clientes;
     }
 
+    public function buscarPorID($idCliente){
+        //Retornar:
+        //1 - Objeto do cliente encontrado
+        //2 - OU NULL (caso não encontre um cliente)
+
+        $sql = "SELECT * FROM clientes WHERE id = '$idCliente'";
+
+        $conexao = Conexao::getConexao();
+        $stm = $conexao->prepare($sql);
+        $stm->execute();
+        $dados = $stm->fetchAll();
+
+        $clientes = $this->mapear($dados);
+
+        if(count($clientes) > 0) 
+            return $clientes[0];
+        else
+            return null;
+    }
+
+    public function excluirPorID($delete){
+
+        $sql = "DELETE FROM clientes WHERE id = '$delete'";
+
+        $conexao = Conexao::getConexao();
+        $stm = $conexao->prepare($sql);
+        $stm->execute();
+    }
+
     //Transformar dados do array associativo retornado pelo BD para objetos
     private function mapear(array $dados): array{
         $clientes = array();

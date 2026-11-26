@@ -46,7 +46,7 @@ do{
             $clientePJ->setEmail(readline("Informe seu e-mail: "));
 
             $clienteDAO->inserir($clientePJ);
-        break;
+            break;
 
         case 3:
             //Listar
@@ -54,15 +54,45 @@ do{
             foreach($clientes as $c){
                 echo $c . "\n";
             }
-        break;
+            break;
+
+        case 4:
+            //Buscar
+            //1 - Ler o ID do cliente a ser buscado
+            $buscaID = readline("Informe o ID do cliente a ser buscado: ");
+            
+            //2 - Buscar o cliente no banco de dados pelo ID ()
+            $clientes = $clienteDAO->buscarPorID($buscaID);
+            //3 - Exibir os dados do cliente encontrado
+            echo $clientes;
+            //3.1 - OU mensagem que nenhum cliente foi encontrado
+            if($clientes == null)
+                echo "\nCliente não encontrado";
+            break;
+
+        case 5:
+            //1 - Ler o ID do cliente a ser excluido
+            $delete = readline("Qual o índice da pessoa a ser removida? ");
+
+            //2 - Validar se o cliente existe (chamar o buscar do DAO)
+            if($clienteDAO->buscarPorID($delete) == null){
+                echo "\nID não encontrado.";
+            }
+            //3 - Excluir o cliente do banco de dados
+            else{
+                $clienteDAO->excluirPorID($delete);
+                echo "\nCliente removido com sucesso!";
+            }
+
+            break;
 
         case 0:
             echo "Saindo";
             sleep(1); echo "."; sleep(1); echo "."; sleep(1); echo "."; sleep(1);
-        break;
+            break;
 
         default:
             echo "Opção inválida!";
-        break;
+            break;
     }
 }while($opcao != 0);
