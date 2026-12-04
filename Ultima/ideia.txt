@@ -1,0 +1,9 @@
+FIA FORMULA 1 CHAMPIONSHIP
+
+1 - Cadastrar equipe
+2 - Cadastrar piloto
+3 - Cadastrar carro
+4 - Listar
+5 - Buscar
+6 - Remover
+0 - Sair

@@ -1,0 +1,120 @@
+<?php 
+
+require_once("modelo/Participantes.php");
+require_once("modelo/Equipe.php");
+require_once("modelo/Piloto.php");
+require_once("util/Conexao.php");
+
+//DAO = Data Access Object
+
+class ParticipantesDAO{
+    public function inserir(Participantes $participante){
+        //TODO = Persistir o objeto $participante no banco de dados
+        $sql = "INSERT INTO participantes 
+                (nome, patrocinio, cargo, nroPiloto, idade, nacionalidade, diretor, carro, cor)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+                $conexao = Conexao::getConexao();
+                $stm = $conexao->prepare($sql);
+
+                if($participante instanceof Piloto){
+                    $stm->execute(array(
+                        $participante->getNome(),
+                        $participante->getPatrocinio(),
+                        $participante->getCargo(),
+                        $participante->getNroPiloto(),
+                        $participante->getIdade(),
+                        $participante->getNacionalidade(),
+                        null,
+                        null,
+                        null
+                    ));
+                } else if($participante instanceof Equipe){
+                    $stm->execute(array(
+                        $participante->getNome(),
+                        $participante->getPatrocinio(),
+                        $participante->getCargo(),
+                        null,
+                        null,
+                        null,
+                        $participante->getDiretor(),
+                        $participante->getCarro(),
+                        $participante->getCor()
+                    ));
+                }
+    }
+
+    public function listar(){
+        $sql = "SELECT * FROM participantes";
+
+        $conexao = Conexao::getConexao();
+        $stm = $conexao->prepare($sql);
+        $stm->execute();
+        $dados = $stm->fetchAll();
+
+        $participante = $this->mapear($dados);
+        return $participante;
+    }
+
+    public function buscarPorID($nroPiloto){
+        //Retornar:
+        //1 - Objeto do participante encontrado
+        //2 - OU NULL (caso não encontre um participante)
+
+        $sql = "SELECT * FROM participante WHERE nroPiloto = '$nroPiloto";
+
+        $conexao = Conexao::getConexao();
+        $stm = $conexao->prepare($sql);
+        $stm->execute();
+        $dados = $stm->fetchAll();
+
+        $participante = $this->mapear($dados);
+
+        if(count($participante) > 0) 
+            return $participante[0];
+        else
+            return null;
+    }
+
+    public function excluirPorID($delete){
+
+        $sql = "DELETE FROM participante WHERE id = '$delete'";
+
+        $conexao = Conexao::getConexao();
+        $stm = $conexao->prepare($sql);
+        $stm->execute();
+    }
+
+    //Transformar dados do array associativo retornado pelo BD para objetos
+    private function mapear(array $dados): array{
+        $participantes = array();
+
+        foreach($dados as $d){
+            $cargo = $d['cargo'];
+            $participante = null;
+
+            if($cargo == "P"){
+                $participante = new piloto();
+                $participante->setNroPiloto($d["nroPiloto"]);
+                $participante->setIdade($d["idade"]);
+                $participante->setNacionalidade($d["nacionalidade"]);
+            } 
+            else if($cargo == "E"){
+                $participante = new equipe();
+                $participante->setDiretor($d["diretor"]);
+                $participante->setCor($d["cor"]);
+                $participante->setCarro($d["carro"]);
+            } 
+            else
+                continue;
+            
+            $participante->setNome($d["nome"]);
+            $participante->setPatrocinio($d["patrocinio"]);
+
+            array_push($participantes, $participante);
+        }
+        return $participantes;
+    }
+
+
+}
