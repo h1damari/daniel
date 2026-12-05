@@ -56,12 +56,12 @@ class ParticipantesDAO{
         return $participante;
     }
 
-    public function buscarPorID($nroPiloto){
+    public function buscarPorID($id){
         //Retornar:
         //1 - Objeto do participante encontrado
         //2 - OU NULL (caso não encontre um participante)
 
-        $sql = "SELECT * FROM participante WHERE nroPiloto = '$nroPiloto";
+        $sql = "SELECT * FROM participantes WHERE id = '$id'";
 
         $conexao = Conexao::getConexao();
         $stm = $conexao->prepare($sql);
@@ -78,7 +78,7 @@ class ParticipantesDAO{
 
     public function excluirPorID($delete){
 
-        $sql = "DELETE FROM participante WHERE id = '$delete'";
+        $sql = "DELETE FROM participantes WHERE id = '$delete'";
 
         $conexao = Conexao::getConexao();
         $stm = $conexao->prepare($sql);
@@ -108,6 +108,7 @@ class ParticipantesDAO{
             else
                 continue;
             
+            $participante->setId($d['id']);
             $participante->setNome($d["nome"]);
             $participante->setPatrocinio($d["patrocinio"]);
 

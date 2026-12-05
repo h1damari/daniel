@@ -14,6 +14,20 @@ class Piloto extends Participantes{
     public function getCargo(){
         return "P";
     }
+
+    public function __toString(): string{
+    return sprintf(
+        "[Piloto] ID: %d | Nome: %s | Nº: %d | Idade: %d | Nacionalidade: %s | Patrocínio: %s",
+        $this->getId(),
+        $this->getNome(),
+        $this->getNroPiloto(),
+        $this->getIdade(),
+        $this->getNacionalidade(),
+        $this->getPatrocinio()
+    );
+}
+
+
     //GETs SETs
 
 

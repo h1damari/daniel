@@ -53,8 +53,8 @@ do{
         case 3:
             //Listar
             $participantes = $participanteDAO->listar();
-            foreach($participantes as $c){
-                echo $c . "\n";
+            foreach($participantes as $p){
+                echo $p . "\n";
             }
             break;
 

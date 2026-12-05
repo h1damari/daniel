@@ -14,6 +14,21 @@ class Equipe extends Participantes{
         return "E";
     }
 
+    public function __toString(): string{
+    return sprintf(
+        "[Equipe] ID: %d | Nome: %s | Patrocínio: %s | Diretor: %s | Carro: %s | Cor: %s",
+        $this->getId(),
+        $this->getNome(),
+        $this->getPatrocinio(),
+        $this->getDiretor(),
+        $this->getCarro(),
+        $this->getCor()
+    );
+}
+
+
+
+
     //GETs SETs
 
     /**
