@@ -140,9 +140,9 @@ class ParticipantesDAO{
         );
         $stm->execute();
 
-        $participantes = $this->mapear($stm->fetchAll());
-        if(count($participantes) > 0) 
-            return $participantes[0];
+        $participante = $this->mapear($stm->fetchAll());
+        if(count($participante) > 0) 
+            return $participante[0];
         else
             return null;
     }
