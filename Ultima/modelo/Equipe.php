@@ -1,6 +1,6 @@
 <?php
 
-require_once('modelo/Participantes.php');
+require_once('Participantes.php');
 
 class Equipe extends Participantes{
     private string $diretor;
@@ -25,9 +25,6 @@ class Equipe extends Participantes{
         $this->getCor()
     );
 }
-
-
-
 
     //GETs SETs
 
@@ -84,4 +81,5 @@ class Equipe extends Participantes{
 
         return $this;
     }
+
 }

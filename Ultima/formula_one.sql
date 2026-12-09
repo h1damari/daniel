@@ -18,6 +18,10 @@ CREATE TABLE participantes (
  diretor VARCHAR(70),
  cor VARCHAR(30),
  carro VARCHAR(100),
+ pontos INT NOT NULL DEFAULT 0,
  
  CONSTRAINT pk_campeonato PRIMARY KEY (id)
 );
+
+-- Para uma tabela participantes já existente:
+-- ALTER TABLE participantes ADD COLUMN pontos INT NOT NULL DEFAULT 0;
