@@ -132,12 +132,11 @@ class ParticipantesDAO{
     }
 
     public function buscarPilotoCampeao(): ?Piloto{
+
+        $sql = "UPDATE participantes SET pontos = pontos + 1 WHERE id = ? AND cargo = 'P' AND pontos < 5 ORDER BY id LIMIT 1";
+
         $conexao = Conexao::getConexao();
-        $stm = $conexao->prepare(
-            "SELECT * FROM participantes
-             WHERE cargo = 'P' AND pontos >= 5
-             ORDER BY id LIMIT 1"
-        );
+        $stm = $conexao->prepare($sql);
         $stm->execute();
 
         $participante = $this->mapear($stm->fetchAll());
