@@ -22,6 +22,7 @@ do{
     echo "3 - Listar\n";
     echo "4 - Buscar\n";
     echo "5 - Excluir\n";
+    echo "6 - Corrida Foda\n";
     echo "0 - Sair\n";
 
     $opcao = readline("Informe a opção: ");
@@ -83,9 +84,15 @@ do{
             //3 - Excluir o participante do banco de dados
             else{
                 $participanteDAO->excluirPorID($delete);
-                echo "\nparticipante removido com sucesso!";
+                echo "\nparticipante removido com sucesso!\n";
             }
 
+            break;
+
+        case 6:
+            echo "\nCorrida Foda\n";
+            $participantes = $participanteDAO->corridaFoda();
+            echo "Vencedor: \n" . $participantes->getNome() . " (Número: " . $participantes->getNroPiloto() . ")\n";
             break;
 
         case 0:

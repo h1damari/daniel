@@ -117,5 +117,21 @@ class ParticipantesDAO{
         return $participantes;
     }
 
+    public function corridaFoda(){
+        $sql = "SELECT * FROM participantes WHERE cargo = 'P' ORDER BY RAND() LIMIT 1";
+
+        $conexao = Conexao::getConexao();
+        $stm = $conexao->prepare($sql);
+        $stm->execute();
+        $dados = $stm->fetchAll();
+
+        $participante = $this->mapear($dados);
+
+        if(count($participante) > 0) 
+            return $participante[0];
+        else
+            return null;
+    }
+
 
 }
